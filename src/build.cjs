@@ -117,7 +117,7 @@ function tile(p,w){
 function section(title){
  return line(35,0,965,'#696f75')+text(34,53,title,36,700,'#fff',-1.43)
 }
-const mdImg=(name,w,desc)=>`<img ${w===100?'align="left" ':''}width="${w}%" src="assets/${name}.svg" alt="${esc(desc)}">`
+const mdImg=(name,w,desc)=>`<img align="top" width="${w}%" src="assets/${name}.svg" alt="${esc(desc)}">`
 function readme(){
  const topAlt = [...identity,email,...cv.map(x=>x.join(' · ')),ascent,...sections.slice(0,2).flatMap(([title,items])=>[title,...items.map(alt)]),'Vibe Coding'].join('. ').replace('!.','!')
  let top=header(), y=738
