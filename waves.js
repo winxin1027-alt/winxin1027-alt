@@ -1,20 +1,30 @@
-// Use the illustration's own bright points to seed the ripple.
-const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-let pinned=null
-const works=[...document.querySelectorAll('.work')]
-function reveal(card,on){
- card.classList.toggle('on',on)
- card.querySelector('button').setAttribute('aria-expanded',String(on))
- card.querySelector('.detail').setAttribute('aria-hidden',String(!on))
+// Sample points from the art once per size. Keep descriptions readable without JS.
+const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+const works = [...document.querySelectorAll('.work')]
+const visible = new Set()
+let timer = 0
+function schedule(){
+  clearTimeout(timer)
+  if (document.hidden || reduced.matches || !visible.size) return
+  const group = [...visible]
+  const el = group[schedule.index++ % group.length]
+  el.shimmer()
+  timer = setTimeout(schedule, 2100)
 }
-function clearPinned(){if(pinned)reveal(pinned,false);pinned=null}
-document.addEventListener('pointerdown',e=>{if(!e.target.closest('.work'))clearPinned()})
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){clearPinned();works.forEach(c=>reveal(c,false))}})
-for(const card of works){
- const button=card.querySelector('button'),image=card.querySelector('img'),canvas=card.querySelector('canvas'),ctx=canvas.getContext('2d')
- let frame,points=[],w,h,centerX,centerY,age,last,seeded=false
- function seed(){
-  const area=canvas.getBoundingClientRect()
+schedule.index = 0
+const observer = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (entry.isIntersecting) visible.add(entry.target)
+    else visible.delete(entry.target)
+  }
+  schedule()
+}, {threshold:.22})
+reduced.addEventListener('change',schedule)
+document.addEventListener('visibilitychange',schedule)
+for (const card of works){
+ const image=card.querySelector('img'),canvas=card.querySelector('canvas'),ctx=canvas.getContext('2d')
+ let frame,points=[],w,h,centerX,centerY,age,last=0,idle
+ function seed(area){
   w=area.width;h=area.height
   const ratio=Math.min(devicePixelRatio||1,2)
   canvas.width=Math.ceil(w*ratio);canvas.height=Math.ceil(h*ratio);ctx.setTransform(ratio,0,0,ratio,0,0)
@@ -30,41 +40,39 @@ for(const card of works){
   for(let i=0;i<8500&&points.length<1250;i++){
    const x=Math.floor(Math.random()*temp.width),y=Math.floor(Math.random()*temp.height),ix=(y*temp.width+x)*4
    const lum=pixels?pixels[ix+2]/255:0.08
-   if(Math.random()>.026+lum*.85)continue
-   points.push({x,y,lit:lum,phase:Math.random()*6.28,size:.35+Math.random()*.91})
+   if(Math.random()>.012+lum*.85)continue
+   points.push({x,y,lit:lum,phase:Math.random()*6.28,size:.38+Math.random()*.95})
   }
-  seeded=true
  }
- function ripple(event){
-  if(reduced.matches)return
+ function ripple(event,auto=false){
+  if(reduced.matches || !image.naturalWidth || (auto && frame))return
   const b=canvas.getBoundingClientRect()
-  if(!seeded||b.width!==w||b.height!==h)seed()
+  if(!points.length||b.width!==w||b.height!==h)seed(b)
   centerX=event?.clientX!=null?Math.max(0,Math.min(w,event.clientX-b.left)):w/2
   centerY=event?.clientY!=null?Math.max(0,Math.min(h,event.clientY-b.top)):h/2
-  last=age=performance.now()
+  age=performance.now()
+  idle=auto
+  if(!auto) last=age
   if(!frame)frame=requestAnimationFrame(draw)
  }
  function draw(now){
-  const elapsed=Math.max(0,(now-age)/1000),fade=Math.max(0,1-elapsed/1.45)
+  const elapsed=Math.max(0,(now-age)/1000),fade=Math.max(0,1-elapsed/(idle?2.8:1.55))
   ctx.clearRect(0,0,w,h)
-  if(!fade||reduced.matches){frame=0;return}
+  if(!fade||reduced.matches||!visible.has(card)){frame=0;return}
+  const intensity=idle?.45*Math.sin(fade*Math.PI):fade
   for(const p of points){
    const dx=p.x-centerX,dy=p.y-centerY,r=Math.hypot(dx,dy)+.01
-   const wave=(r-elapsed*235)/26,amp=Math.exp(-wave*wave*.5)
-   const strength=fade*(.24+amp*.76)
-   const offset=amp*fade*(12+4*Math.sin(p.phase)),swirl=fade*(1+amp*5)*Math.sin(p.phase+elapsed*6)
+   const wave=(r-elapsed*(idle?62:215))/26,amp=Math.exp(-wave*wave*.5)
+   const strength=intensity*(.18+amp*.82)
+   const offset=amp*intensity*(11+4*Math.sin(p.phase)),swirl=intensity*(1+amp*5)*Math.sin(p.phase+elapsed*6)
    ctx.fillStyle=p.lit>.57?'#cfeaff':'#278bff';ctx.globalAlpha=strength*(.52+p.lit*.43)
    ctx.fillRect(p.x+(dx*offset-dy*swirl)/r,p.y+(dy*offset+dx*swirl)/r,p.size,p.size)
   }
   ctx.globalAlpha=1;frame=requestAnimationFrame(draw)
  }
- card.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){reveal(card,true);ripple(e)}})
- card.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&performance.now()-last>285)ripple(e)})
- card.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&pinned!==card)reveal(card,false)})
- card.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible')){reveal(card,true);ripple()}})
- card.addEventListener('focusout',e=>{if(!card.contains(e.relatedTarget)&&card!==pinned)reveal(card,false)})
- button.addEventListener('click',e=>{
-  if(pinned===card){clearPinned();return}
-  clearPinned();pinned=card;reveal(card,true);ripple(e.detail?e:null)
- })
+ card.shimmer=()=>ripple(null,true)
+ observer.observe(card)
+ card.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')ripple(e)})
+ card.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&performance.now()-last>430)ripple(e)})
+ card.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))ripple()})
 }

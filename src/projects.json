@@ -1,0 +1,67 @@
+[
+  {
+    "id": "memeo", "title": "Memeo", "level": 0.94,
+    "body": ["Shape curved modules", "from a photo and 3D print", "a personal keepsake."],
+    "skills": "Parametric design · 3D printing"
+  },
+  {
+    "id": "liuli", "title": "Liuli+", "level": 0.96,
+    "body": ["Bring glazed roof guardians", "to life as paintable figures", "for heritage workshops."],
+    "skills": "Rhino · Digital fabrication"
+  },
+  {
+    "id": "bazaar", "title": "Academic Bazaar", "level": 0.86,
+    "body": ["Branching modules form", "a canopy around a courtyard", "for exchanging ideas."],
+    "skills": "Grasshopper · Wasp"
+  },
+  {
+    "id": "shehuo", "title": "Shehuo · Twelve Shichen", "level": 0.87,
+    "body": ["Twelve drums circle a tower.", "Each marks two hours in", "a virtual festival day."],
+    "skills": "AIGC · Immersive design"
+  },
+  {
+    "id": "evaluation", "title": "AI Evaluation", "level": 0.96,
+    "body": ["I tested AI-generated interfaces", "for functionality, generation time", "and visual quality."],
+    "skills": "Benchmarking · UI assessment"
+  },
+  {
+    "id": "interaction", "title": "Human–Agent Interaction", "level": 0.95,
+    "body": ["I studied how people clarify goals,", "track progress and take back", "control from AI agents."],
+    "skills": "UX research · Prototyping"
+  },
+  {
+    "id": "assets", "title": "AI Design Assets", "level": 0.98,
+    "body": ["I assessed when it pays to turn", "existing designs into components", "that AI agents can reuse."],
+    "skills": "React · Cost–benefit analysis"
+  },
+  {
+    "id": "tiantan", "title": "Tiantan KG-HBIM", "level": 0.97,
+    "body": ["Trace details in a", "3D temple model to", "historical sources."],
+    "skills": "HBIM · Knowledge graphs",
+    "url": "https://tiantan-kg-hbim-demo-midterm-202611.vercel.app/"
+  },
+  {
+    "id": "taihu", "title": "Memeo", "level": 0.94,
+    "body": ["Change the curves", "of a Taihu rock with", "interactive controls."],
+    "skills": "Web 3D · Parametric design",
+    "url": "https://memeo-11-1.vercel.app/"
+  },
+  {
+    "id": "lens", "title": "Agent Lens", "level": 0.96,
+    "body": ["Review and correct", "an agent’s assumptions", "before it acts."],
+    "skills": "Agent UX · Goal modeling",
+    "url": "https://agent-lens-goal-clarifier.vercel.app/"
+  },
+  {
+    "id": "prism", "title": "Prism", "level": 0.98,
+    "body": ["Refine a request on", "your phone with a few", "guided questions."],
+    "skills": "Mobile UX · Prototyping",
+    "url": "https://prism-mobile-demo.vercel.app/"
+  },
+  {
+    "id": "omni", "title": "OmniMeeting Canvas", "level": 0.96,
+    "body": ["Trace decisions across", "meetings on a graph.", "Partial demo."],
+    "skills": "GraphRAG · Neo4j",
+    "url": "https://omni-meeting-canvas-v2.vercel.app/"
+  }
+]
