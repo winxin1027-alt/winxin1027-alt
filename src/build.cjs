@@ -27,7 +27,19 @@ const sections = [
  ['AI Design Practice',projects.slice(4,7)],
  ['Vibe Coding',projects.slice(7)]
 ]
-const alt = p => [p.title,p.body.join(' '),p.skills].join(' — ')
+const alt = p => [p.title,p.body.join(' '),p.skills.join(' · ')].join(' — ')
+// Reserve space for the longest description in each row. Keep keyword baselines aligned.
+function rowLayout(items){
+ const demo=!!items[0].url
+ const artHeight=demo?157:175
+ const titleY=artHeight+28
+ const copyY=titleY+30
+ const lineHeight=demo?20:22
+ const maxLines=key=>Math.max(...items.map(p=>p[key].length))
+ const skillY=copyY+lineHeight*(maxLines('body')-1)+31
+ const height=skillY+(maxLines('skills')-1)*20+38
+ return {artHeight,titleY,copyY,lineHeight,skillY,height}
+}
 const text = (x,y,s,size,weight=400,fill='#fafafa',spacing=0,align='start') =>
   `<text x="${x}" y="${y}" font-size="${size}" font-weight="${weight}" fill="${fill}" letter-spacing="${spacing}" text-anchor="${align}">${esc(s)}</text>`
 const mid = (x,y,...args) => text(x,y,...args,'middle')
@@ -100,17 +112,16 @@ function art(p,i,w,h){
  return `<image x="3" width="${w-6}" height="${h}" opacity="${p.level}" xlink:href="${embed(p.id)}"/>
  <ellipse class="drift" cx="${w/2}" cy="${h/2}" rx="${dispWidth*.45}" ry="${h*.46}" fill="url(#mist)" style="animation-delay:-${delay}s"/>${dust}`
 }
-function tile(p,w){
+function tile(p,w,row){
  const i=projects.indexOf(p), isDemo=!!p.url
  // Match section insets across the full sheet and the five independent demo images.
  const left=isDemo ? 35-8*(i-7) : 15
  const size=isDemo?(i===11?16.1:17.8):(i===3?19:21.3)
- const aH=isDemo?157:175, y=aH+28
- let content=at(0,1,art(p,i,w,aH))
- const title=text(left,y,p.title,size,700,'#fafafa',-.55)
+ let content=at(0,1,art(p,i,w,row.artHeight))
+ const title=text(left,row.titleY,p.title,size,700,'#fafafa',-.55)
  content+=isDemo?title.replace('</text>','<tspan dx="5" fill="#189eff" font-size="18">↗</tspan></text>'):title
- p.body.forEach((s,k)=>{content+=text(left,y+30+21*k,s,isDemo?15:16.5,400,'#c8cdd6',-.15)})
- content+=text(left,y+103,p.skills,isDemo?13.4:14.6,400,'#81c5ff',-.12)
+ p.body.forEach((s,k)=>{content+=text(left,row.copyY+row.lineHeight*k,s,isDemo?15:16.5,400,'#c8cdd6',-.15)})
+ p.skills.forEach((s,k)=>{content+=text(left,row.skillY+20*k,s,isDemo?13.4:14.6,400,'#81c5ff',-.12)})
  return content
 }
 function section(title){
@@ -122,16 +133,17 @@ function readme(){
  let top=header(), y=738
  for(const [title,items] of sections.slice(0,2)){
    top+=at(0,y,section(title))
-   const w=960/items.length
-   items.forEach((p,i)=>{top+=at(20+i*w,y+78,tile(p,w))})
-   y+=420
+   const w=960/items.length,row=rowLayout(items)
+   items.forEach((p,i)=>{top+=at(20+i*w,y+78,tile(p,w,row))})
+   y+=78+row.height
  }
  top+=at(0,y,section('Vibe Coding'))
  write('assets/profile.svg',svg(1000,y+71,top,'Yuxin · Projects and AI design practice'))
  // A named anchor keeps GitHub from adding a link to the raw image.
  let md='<a id="portfolio">'+mdImg('profile',100,topAlt)+'</a>'
- for(const p of sections[2][1]){
-   write('assets/'+p.id+'-demo.svg',svg(200,323,tile(p,200),alt(p)))
+ const demos=sections[2][1],demoLayout=rowLayout(demos)
+ for(const p of demos){
+   write('assets/'+p.id+'-demo.svg',svg(200,demoLayout.height,tile(p,200,demoLayout),alt(p)))
    md+=`<a href="${p.url}" target="_blank" rel="noopener noreferrer">${mdImg(p.id+'-demo',20,alt(p))}</a>`
  }
  write('README.md','<div align="center">\n'+md+'\n</div>')
@@ -147,7 +159,7 @@ function page(){
   <div class="art"><img src="assets/${p.id}.webp" alt=""><canvas aria-hidden="true"></canvas></div>
   <h3>${esc(p.title)}${arrow}</h3>
   <p>${esc(p.body.join(' '))}</p>
-  <div class="skills">${esc(p.skills)}</div>
+  <div class="skills">${p.skills.map(esc).join('<br>')}</div>
 </${tag}>`
   }).join('\n')
   return `<section><h2>${title}</h2><div class="grid grid${items.length}">\n${cards}\n</div></section>`

@@ -25,7 +25,7 @@ h2{font-size:clamp(28px,3.58vw,42px);letter-spacing:-.044em;padding:20px 0 12px}
 canvas{mix-blend-mode:screen}
 h3{margin:15px 0 11px;font-size:clamp(18px,2.05vw,24px);line-height:1.18;letter-spacing:-.032em;text-wrap:balance}
 .work p{max-width:34ch;line-height:1.42;font-size:clamp(15px,1.48vw,17px);color:#c8cdd6;text-wrap:pretty;margin:0 0 15px}
-.skills{font-size:clamp(13px,1.34vw,15px);line-height:1.36;color:var(--blue);margin-top:auto;text-wrap:balance}
+.skills{font-size:clamp(13px,1.34vw,15px);line-height:1.45;color:var(--blue);margin-top:auto;text-wrap:balance}
 .grid5 h3{font-size:clamp(16px,1.68vw,20px);letter-spacing:-.04em}
 .grid5 .art{height:clamp(134px,15.7vw,186px)}
 .grid5 p{font-size:clamp(14px,1.39vw,16px)}
@@ -63,7 +63,7 @@ a:is(:hover,:focus-visible) .art{filter:brightness(1.08)}
  .grid .work{max-width:none;width:100%;display:grid;grid-template-columns:34% minmax(0,1fr);column-gap:13px;align-items:center;align-content:center;padding:18px 0;border-top:1px solid #242932}
  .grid .work:first-child{border:0}
  .grid .art{grid-area:1/1/4/2;height:125px}
- .grid3 .art img,.grid3 .art canvas{width:130%;left:-15%}
+ .grid3 .art img,.grid3 .art canvas{width:calc(100% + 22px);left:-14px}
  .grid h3{font-size:17px;min-height:0;margin:0 0 6px;letter-spacing:-.025em}
  .grid p{max-width:none;text-wrap:pretty;margin:0 0 8px;font-size:14px}
  .skills{font-size:13px}
