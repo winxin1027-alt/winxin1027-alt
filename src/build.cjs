@@ -152,15 +152,15 @@ function page(){
  const cvRows=cv.map(([org,f,y])=>`<div><strong>${org}</strong><span>${f}</span><time>${y}</time></div>`).join('\n')
  const groups=sections.map(([title,items])=>{
   const cards=items.map(p=>{
-   const tag = p.url ? 'a' : 'article'
-   const attrs=p.url?` href="${p.url}" target="_blank" rel="noopener noreferrer"`:''
-   const arrow=p.url?'<span class="arrow" aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span>':''
-   return `<${tag} class="work" style="--level:${p.level}"${attrs}>
+   const name=esc(p.title)
+   const title=p.url?`<a href="${p.url}" target="_blank" rel="noopener noreferrer" aria-describedby="about-${p.id}">${name}<span class="arrow" aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a>`:name
+   return `<article class="work${p.url?' demo':''}" style="--level:${p.level}">
   <div class="art"><img src="assets/${p.id}.webp" alt=""><canvas aria-hidden="true"></canvas></div>
-  <h3>${esc(p.title)}${arrow}</h3>
-  <p>${esc(p.body.join(' '))}</p>
+  <h3>${title}</h3>
   <div class="skills">${p.skills.map(esc).join('<br>')}</div>
-</${tag}>`
+  <button type="button" class="preview" aria-label="About ${name}" aria-expanded="false" aria-controls="about-${p.id}"></button>
+  <div class="summary" id="about-${p.id}"><div><p>${esc(p.body.join(' '))}</p></div></div>
+</article>`
   }).join('\n')
   return `<section><h2>${title}</h2><div class="grid grid${items.length}">\n${cards}\n</div></section>`
  }).join('\n')
@@ -172,7 +172,7 @@ function page(){
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#000000"><title>Yuxin · Creative Collaboration</title>
 <meta name="description" content="Yuxin’s design projects, AI design practice and five interactive prototypes.">
-<link rel="stylesheet" href="style.css"><script src="waves.js" defer></script></head>
+<link rel="stylesheet" href="style.css?v=hover1"><script src="waves.js?v=hover1" defer></script></head>
 <body><main>
 <header>
 <div class="mark"></div><span class="email">${email}</span>
