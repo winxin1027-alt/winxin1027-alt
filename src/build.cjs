@@ -153,13 +153,13 @@ function page(){
  const groups=sections.map(([title,items])=>{
   const cards=items.map(p=>{
    const name=esc(p.title)
-   const title=p.url?`<a href="${p.url}" target="_blank" rel="noopener noreferrer" aria-describedby="about-${p.id}">${name}<span class="arrow" aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a>`:name
+   const action=p.url?`\n  <a class="launch" href="${p.url}" target="_blank" rel="noopener noreferrer" aria-describedby="about-${p.id}">Open demo<span class="sr"> for ${name} (opens in a new tab)</span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M5 4h11v11"/></svg></a>`:''
    return `<article class="work${p.url?' demo':''}" style="--level:${p.level}">
-  <div class="art"><img src="assets/${p.id}.webp" alt=""><canvas aria-hidden="true"></canvas></div>
-  <h3>${title}</h3>
+  <div class="art"><img src="assets/${p.id}.webp" alt=""></div>
+  <h3>${name}</h3>
   <div class="skills">${p.skills.map(esc).join('<br>')}</div>
-  <button type="button" class="preview" aria-label="About ${name}" aria-expanded="false" aria-controls="about-${p.id}"></button>
-  <div class="summary" id="about-${p.id}"><div><p>${esc(p.body.join(' '))}</p></div></div>
+  <button type="button" class="preview" aria-label="About ${name}" aria-expanded="false" aria-controls="about-${p.id}"></button>${action}
+  <div class="summary" id="about-${p.id}"><p>${esc(p.body.join(' '))}</p></div>
 </article>`
   }).join('\n')
   return `<section><h2>${title}</h2><div class="grid grid${items.length}">\n${cards}\n</div></section>`
@@ -172,7 +172,7 @@ function page(){
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#000000"><title>Yuxin · Creative Collaboration</title>
 <meta name="description" content="Yuxin’s design projects, AI design practice and five interactive prototypes.">
-<link rel="stylesheet" href="style.css?v=hover1"><script src="waves.js?v=hover1" defer></script></head>
+<link rel="stylesheet" href="style.css?v=drift2"><script src="waves.js?v=drift2" defer></script></head>
 <body><main>
 <header>
 <div class="mark"></div><span class="email">${email}</span>
