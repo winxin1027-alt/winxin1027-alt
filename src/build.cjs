@@ -34,7 +34,7 @@ function rowLayout(items){
  const artHeight=demo?157:175
  const titleY=artHeight+28
  const copyY=titleY+30
- const lineHeight=demo?20:22
+ const lineHeight=demo?19.5:21.5
  const maxLines=key=>Math.max(...items.map(p=>p[key].length))
  const skillY=copyY+lineHeight*(maxLines('body')-1)+31
  const height=skillY+(maxLines('skills')-1)*20+38
@@ -120,7 +120,7 @@ function tile(p,w,row){
  let content=at(0,1,art(p,i,w,row.artHeight))
  const title=text(left,row.titleY,p.title,size,700,'#fafafa',-.55)
  content+=isDemo?title.replace('</text>','<tspan dx="5" fill="#189eff" font-size="18">↗</tspan></text>'):title
- p.body.forEach((s,k)=>{content+=text(left,row.copyY+row.lineHeight*k,s,isDemo?15:16.5,400,'#c8cdd6',-.15)})
+ p.body.forEach((s,k)=>{content+=text(left,row.copyY+row.lineHeight*k,s,isDemo?14.2:15.5,400,'#b1b5bb',-.1)})
  p.skills.forEach((s,k)=>{content+=text(left,row.skillY+20*k,s,isDemo?13.4:14.6,400,'#81c5ff',-.12)})
  return content
 }
