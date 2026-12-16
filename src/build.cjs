@@ -101,17 +101,16 @@ function art(p,i,w,h){
  <ellipse class="drift" cx="${w/2}" cy="${h/2}" rx="${dispWidth*.45}" ry="${h*.46}" fill="url(#mist)" style="animation-delay:-${delay}s"/>${dust}`
 }
 function tile(p,w){
- const i=projects.indexOf(p), isDemo=!!p.url, middle=w/2
+ const i=projects.indexOf(p), isDemo=!!p.url
+ // Match section insets across the full sheet and the five independent demo images.
+ const left=isDemo ? 35-8*(i-7) : 15
  const size=isDemo?(i===11?16.1:17.8):(i===3?19:21.3)
  const aH=isDemo?157:175, y=aH+28
  let content=at(0,1,art(p,i,w,aH))
- if(isDemo){
-   content+='<g transform="translate(0 0)">'+mid(middle-10,y,p.title,size,700,'#fafafa',-.54)
-   const x=middle+[69,32,46,26,76][i-7]
-   content+=`<path d="M${x} ${y}l11 -11m-10 0h10v10" stroke="#189eff" stroke-width="1.9" fill="none"/></g>`
- }else content+=mid(middle,y,p.title,size,700,'#fafafa',-.55)
- p.body.forEach((s,k)=>{content+=mid(middle,y+30+21*k,s,isDemo?15:16.5,400,'#c8cdd6',-.15)})
- content+=mid(middle,y+103,p.skills,isDemo?13.4:14.6,400,'#81c5ff',-.12)
+ const title=text(left,y,p.title,size,700,'#fafafa',-.55)
+ content+=isDemo?title.replace('</text>','<tspan dx="5" fill="#189eff" font-size="18">↗</tspan></text>'):title
+ p.body.forEach((s,k)=>{content+=text(left,y+30+21*k,s,isDemo?15:16.5,400,'#c8cdd6',-.15)})
+ content+=text(left,y+103,p.skills,isDemo?13.4:14.6,400,'#81c5ff',-.12)
  return content
 }
 function section(title){
