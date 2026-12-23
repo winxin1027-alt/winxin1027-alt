@@ -123,23 +123,36 @@
     ]
   },
   {
+    "id": "before-enter",
+    "title": "Before Enter",
+    "level": 0.94,
+    "body": [
+      "Try four ways to shape a prompt.",
+      "Complete a phrase as you type,",
+      "choose a model within your budget,",
+      "recover a draft after a failed send",
+      "or mark exactly where to edit an image."
+    ],
+    "skills": [
+      "Prompt prediction · Model routing",
+      "Draft recovery · Multimodal input"
+    ],
+    "url": "https://winxin1027-alt.github.io/winxin1027-alt/before-enter-v5/"
+  },
+  {
     "id": "tiantan",
     "title": "Tiantan KG-HBIM",
     "level": 0.97,
     "body": [
-      "Explore the Temple of",
-      "Heaven in 3D. Select",
-      "a building element to",
-      "trace its relationships",
-      "in a knowledge graph,",
-      "compare historical",
-      "models and read the",
-      "original sources."
+      "Explore the Temple of Heaven in 3D.",
+      "Select a building element to trace its",
+      "relationships in a knowledge graph,",
+      "compare historical models and read",
+      "the original sources."
     ],
     "skills": [
       "Knowledge graphs · HBIM",
-      "3D visualization",
-      "Source tracing"
+      "3D visualization · Source tracing"
     ],
     "url": "https://tiantan-kg-hbim-demo-midterm-202611.vercel.app/"
   },
@@ -148,16 +161,13 @@
     "title": "Memeo",
     "level": 0.94,
     "body": [
-      "Turn a photo of a Taihu",
-      "rock into a 3D model.",
-      "Describe a change",
-      "in words or adjust",
-      "parameters to reshape its",
+      "Turn a photo of a Taihu rock into a",
+      "3D model. Describe a change in words",
+      "or adjust parameters to reshape its",
       "curves and openings."
     ],
     "skills": [
-      "Web 3D · Co-creation",
-      "Parametric modeling",
+      "Web 3D · Co-creation · Parametric modeling",
       "Explainable interaction"
     ],
     "url": "https://memeo-11-1.vercel.app/"
@@ -167,17 +177,13 @@
     "title": "Agent Lens",
     "level": 0.96,
     "body": [
-      "Turn a vague request",
-      "into a goal you can edit.",
-      "Review what the agent",
-      "has assumed, answer",
-      "focused questions",
-      "and track each revision",
-      "with Goal Patch."
+      "Turn a vague request into a goal you",
+      "can edit. Review what the agent has",
+      "assumed, answer focused questions",
+      "and track each revision with Goal Patch."
     ],
     "skills": [
-      "Intent recognition",
-      "Goal clarification",
+      "Intent recognition · Goal clarification",
       "Goal Patch · Agent UX"
     ],
     "url": "https://agent-lens-goal-clarifier.vercel.app/"
@@ -187,17 +193,14 @@
     "title": "Prism",
     "level": 0.98,
     "body": [
-      "Prism uses short prompts",
-      "to clarify intent on a",
-      "phone. Confirm what",
-      "the AI understood and",
-      "refine your goal without",
-      "retyping the request."
+      "Prism uses short prompts to clarify",
+      "intent on a phone. Confirm what the AI",
+      "understood and refine your goal",
+      "without retyping the request."
     ],
     "skills": [
       "AI Phone · Mobile UX",
-      "Intent confirmation",
-      "Generative UI"
+      "Intent confirmation · Generative UI"
     ],
     "url": "https://prism-mobile-demo.vercel.app/"
   },
@@ -206,18 +209,15 @@
     "title": "OmniMeeting Canvas",
     "level": 0.96,
     "body": [
-      "An infinite canvas",
-      "connects meeting notes",
-      "in a knowledge graph.",
-      "Trace decisions across",
-      "meetings, find who was",
-      "involved and identify risks",
-      "and tasks. Limited demo."
+      "An infinite canvas connects meeting",
+      "notes in a knowledge graph. Trace",
+      "decisions across meetings, find who",
+      "was involved and identify risks and",
+      "tasks. Limited demo."
     ],
     "skills": [
       "GraphRAG · Neo4j",
-      "Spatial interaction",
-      "Semantic zoom"
+      "Spatial interaction · Semantic zoom"
     ],
     "url": "https://omni-meeting-canvas-v2.vercel.app/"
   }

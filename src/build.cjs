@@ -30,11 +30,10 @@ const sections = [
 const alt = p => [p.title,p.body.join(' '),p.skills.join(' · ')].join(' — ')
 // Reserve space for the longest description in each row. Keep keyword baselines aligned.
 function rowLayout(items){
- const demo=!!items[0].url
- const artHeight=demo?157:175
+ const artHeight=175
  const titleY=artHeight+28
  const copyY=titleY+30
- const lineHeight=demo?19.5:21.5
+ const lineHeight=21.5
  const maxLines=key=>Math.max(...items.map(p=>p[key].length))
  const skillY=copyY+lineHeight*(maxLines('body')-1)+31
  const height=skillY+(maxLines('skills')-1)*20+38
@@ -112,16 +111,17 @@ function art(p,i,w,h){
  return `<image x="3" width="${w-6}" height="${h}" opacity="${p.level}" xlink:href="${embed(p.id)}"/>
  <ellipse class="drift" cx="${w/2}" cy="${h/2}" rx="${dispWidth*.45}" ry="${h*.46}" fill="url(#mist)" style="animation-delay:-${delay}s"/>${dust}`
 }
-function tile(p,w,row){
+const demoColumns=3
+function tile(p,w,row,col){
  const i=projects.indexOf(p), isDemo=!!p.url
- // Match section insets across the full sheet and the five independent demo images.
- const left=isDemo ? 35-8*(i-7) : 15
- const size=isDemo?(i===11?16.1:17.8):(i===3?19:21.3)
+ // Align each linked tile with the columns of the 960-unit grid above it.
+ const left=isDemo ? 35-40*col/demoColumns : 15
+ const size=p.id==='shehuo'?19:21.3
  let content=at(0,1,art(p,i,w,row.artHeight))
  const title=text(left,row.titleY,p.title,size,700,'#fafafa',-.55)
  content+=isDemo?title.replace('</text>','<tspan dx="5" fill="#189eff" font-size="18">↗</tspan></text>'):title
- p.body.forEach((s,k)=>{content+=text(left,row.copyY+row.lineHeight*k,s,isDemo?14.2:15.5,400,'#b1b5bb',-.1)})
- p.skills.forEach((s,k)=>{content+=text(left,row.skillY+20*k,s,isDemo?13.4:14.6,400,'#81c5ff',-.12)})
+ p.body.forEach((s,k)=>{content+=text(left,row.copyY+row.lineHeight*k,s,15.5,400,'#b1b5bb',-.1)})
+ p.skills.forEach((s,k)=>{content+=text(left,row.skillY+20*k,s,14.6,400,'#81c5ff',-.12)})
  return content
 }
 function section(title){
@@ -142,9 +142,10 @@ function readme(){
  // A named anchor keeps GitHub from adding a link to the raw image.
  let md='<a id="portfolio">'+mdImg('profile',100,topAlt)+'</a>'
  const demos=sections[2][1],demoLayout=rowLayout(demos)
- for(const p of demos){
-   write('assets/'+p.id+'-demo.svg',svg(200,demoLayout.height,tile(p,200,demoLayout),alt(p)))
-   md+=`<a href="${p.url}" target="_blank" rel="noopener noreferrer">${mdImg(p.id+'-demo',20,alt(p))}</a>`
+ const w=1000/demoColumns
+ for(const [i,p] of demos.entries()){
+   write('assets/'+p.id+'-demo.svg',svg(w,demoLayout.height,tile(p,w,demoLayout,i%demoColumns),alt(p)))
+   md+=`<a href="${p.url}" target="_blank" rel="noopener noreferrer">${mdImg(p.id+'-demo',(100/demoColumns).toFixed(4),alt(p))}</a>`
  }
  write('README.md','<div align="center">\n'+md+'\n</div>')
 }
@@ -162,7 +163,8 @@ function page(){
   <div class="summary" id="about-${p.id}"><p>${esc(p.body.join(' '))}</p></div>
 </article>`
   }).join('\n')
-  return `<section><h2>${title}</h2><div class="grid grid${items.length}">\n${cards}\n</div></section>`
+  const columns=items[0].url?demoColumns:items.length
+  return `<section><h2>${title}</h2><div class="grid grid${columns}">\n${cards}\n</div></section>`
  }).join('\n')
  const labels=milestones.map(m=>'<li>'+esc(m.slice(3).join(' '))+'</li>').join('')+'<li>NEXT</li>'
  write('assets/summit.svg',svg(1145,382,summit(),ascent))
@@ -171,8 +173,8 @@ function page(){
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#000000"><title>Yuxin · Creative Collaboration</title>
-<meta name="description" content="Yuxin’s design projects, AI design practice and five interactive prototypes.">
-<link rel="stylesheet" href="style.css?v=drift2"><script src="waves.js?v=drift2" defer></script></head>
+<meta name="description" content="Yuxin’s design projects, AI design practice and six interactive prototypes, including Before Enter.">
+<link rel="stylesheet" href="style.css?v=drift3"><script src="waves.js?v=drift2" defer></script></head>
 <body><main>
 <header>
 <div class="mark"></div><span class="email">${email}</span>
@@ -185,8 +187,10 @@ function page(){
 ${groups}
 </main></body></html>`)
 }
-assert.equal(projects.length,12)
+assert.equal(projects.length,13)
 assert(projects.slice(0,7).every(p=>!p.url))
-assert(projects.slice(7).every(p=>/^https:\/\/[\w-]+\.vercel\.app\/$/.test(p.url)))
+assert(projects.slice(7).every(p=>p.id==='before-enter'
+ ? p.url==='https://winxin1027-alt.github.io/winxin1027-alt/before-enter-v5/'
+ : /^https:\/\/[\w-]+\.vercel\.app\/$/.test(p.url)))
 readme()
 page()
