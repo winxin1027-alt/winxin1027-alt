@@ -36,8 +36,10 @@ function rowLayout(items){
  const lineHeight=21.5
  const maxLines=key=>Math.max(...items.map(p=>p[key].length))
  const skillY=copyY+lineHeight*(maxLines('body')-1)+31
- const height=skillY+(maxLines('skills')-1)*20+38
- return {artHeight,titleY,copyY,lineHeight,skillY,height}
+ const lastSkillY=skillY+(maxLines('skills')-1)*20
+ const buttonY=lastSkillY+21
+ const height=items[0].url ? buttonY+buttonHeight+32 : lastSkillY+38
+ return {artHeight,titleY,copyY,lineHeight,skillY,buttonY,height}
 }
 const text = (x,y,s,size,weight=400,fill='#fafafa',spacing=0,align='start') =>
   `<text x="${x}" y="${y}" font-size="${size}" font-weight="${weight}" fill="${fill}" letter-spacing="${spacing}" text-anchor="${align}">${esc(s)}</text>`
@@ -112,16 +114,27 @@ function art(p,i,w,h){
  <ellipse class="drift" cx="${w/2}" cy="${h/2}" rx="${dispWidth*.45}" ry="${h*.46}" fill="url(#mist)" style="animation-delay:-${delay}s"/>${dust}`
 }
 const demoColumns=3
+const buttonHeight=42
+// The README links the entire SVG. Give the link a visible, always-on label.
+function demoButton(x,y){
+ const width=960/demoColumns-30
+ return at(x,y,`<defs><linearGradient id="launch" x2="100%" y2="35%">
+   <stop stop-color="#0c325c"/><stop offset="1" stop-color="#061c36"/>
+ </linearGradient></defs>
+ <rect x=".5" y=".5" width="${width-1}" height="${buttonHeight-1}" rx="9" stroke="#337ec7" fill="url(#launch)"/>
+ ${text(14,26.5,'Open demo',15.5,700,'#e7f4ff',-.3)}
+ <path transform="translate(${width-32} 11)" d="M4 16 16 4M5 4h11v11" fill="none" stroke="#69c2ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`)
+}
 function tile(p,w,row,col){
  const i=projects.indexOf(p), isDemo=!!p.url
  // Align each linked tile with the columns of the 960-unit grid above it.
  const left=isDemo ? 35-40*col/demoColumns : 15
  const size=p.id==='shehuo'?19:21.3
  let content=at(0,1,art(p,i,w,row.artHeight))
- const title=text(left,row.titleY,p.title,size,700,'#fafafa',-.55)
- content+=isDemo?title.replace('</text>','<tspan dx="5" fill="#189eff" font-size="18">↗</tspan></text>'):title
+ content+=text(left,row.titleY,p.title,size,700,'#fafafa',-.55)
  p.body.forEach((s,k)=>{content+=text(left,row.copyY+row.lineHeight*k,s,15.5,400,'#b1b5bb',-.1)})
  p.skills.forEach((s,k)=>{content+=text(left,row.skillY+20*k,s,14.6,400,'#81c5ff',-.12)})
+ if(isDemo)content+=demoButton(left,row.buttonY)
  return content
 }
 function section(title){
@@ -145,7 +158,7 @@ function readme(){
  const w=1000/demoColumns
  for(const [i,p] of demos.entries()){
    write('assets/'+p.id+'-demo.svg',svg(w,demoLayout.height,tile(p,w,demoLayout,i%demoColumns),alt(p)))
-   md+=`<a href="${p.url}" target="_blank" rel="noopener noreferrer">${mdImg(p.id+'-demo',(100/demoColumns).toFixed(4),alt(p))}</a>`
+   md+=`<a href="${p.url}" target="_blank" rel="noopener noreferrer">${mdImg(p.id+'-demo',(100/demoColumns).toFixed(4),'Open demo for '+alt(p))}</a>`
  }
  write('README.md','<div align="center">\n'+md+'\n</div>')
 }
