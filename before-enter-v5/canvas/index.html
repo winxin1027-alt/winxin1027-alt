@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Before Enter 04 · 只改这里，别动其他 | 王雨欣</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main><section id="show">
+<div class="stage">
+<div class="frame">
+<video id="film" muted playsinline preload="none" poster="../media/04.jpg" aria-label="社火插画局部修改焦点演示，时长 24 秒"><source src="../media/04.mp4" type="video/mp4"></video>
+<canvas hidden width="2176" height="1224" tabindex="0" aria-label="社火插画交互画布。按 A 锁定鼓阵，B 保留蓝光，C 圈选塔身，数字 1 到 3 选择压暗强度，回车预览或保留，左右键比较，Escape 返回。"></canvas>
+</div>
+<div id="transport" class="strip"><button id="play" aria-label="播放"></button><time>00:00</time><input id="seek" type="range" value="0" min="0" max="24" step="0.05" aria-label="视频进度"><time>00:24</time><button id="expand" aria-label="全屏"><svg viewBox="0 0 20 20" width="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg></button></div>
+<div id="tools" class="strip" hidden></div>
+</div>
+<aside>
+<div id="tour">
+<div class="kicker">焦点演示 &nbsp; / &nbsp; 24 SEC</div>
+<button class="chapter active" data-t="0"><b>01</b><span>两张图，各取什么？<small>点选结构图和粒子样片，分别锁定鼓阵、保留蓝光。连线标出采用的参考。</small></span></button>
+<button class="chapter" data-t="7"><b>02</b><span>圈里有鼓，听哪条？<small>圈选塔身时带上了两面鼓。优先保护锁定的鼓，圈里其余部分才会变暗。</small></span></button>
+<button class="chapter" data-t="15"><b>03</b><span>这次，哪里变了？<small>进度贴在原稿旁。拖动分隔线，确认塔身变暗、鼓面亮度不变，再决定去留。</small></span></button>
+</div>
+<div id="guide" hidden><div class="kicker">动手实验 &nbsp; / &nbsp; LIVE</div><h2 id="instruction"></h2><p id="hint" aria-live="polite"></p><div id="actions"></div></div>
+<button id="mode" class="mainBtn">亲手试试 <span>↗</span></button>
+</aside>
+</section>
+<div class="note"><span>交互概念原型 · 本地分层渲染</span><span>演示由同一画布按脚本生成，未接入生成模型。</span></div>
+</main><script src="scene.js"></script><script src="app.js"></script></body></html>
